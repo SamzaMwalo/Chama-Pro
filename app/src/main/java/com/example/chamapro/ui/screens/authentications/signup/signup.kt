@@ -17,6 +17,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.chamapro.R
 import com.example.chamapro.ui.components.pagePadding
+import com.example.chamapro.ui.navigation.ROUTES
 import com.example.chamapro.ui.theme.primaryColor
 import com.example.chamapro.ui.theme.primeColor
 import com.example.chamapro.ui.theme.secondaryColor
@@ -53,6 +55,8 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
     var emailInput by remember { mutableStateOf(TextFieldValue("")) }
     var passwordInput by remember { mutableStateOf(TextFieldValue()) }
     var confirmPasswordInput by remember { mutableStateOf(TextFieldValue()) }
+    val passwordsMatch = confirmPasswordInput.text == passwordInput.text
+    val showError = confirmPasswordInput.text.isNotEmpty() && !passwordsMatch
     var isVisible by remember { mutableStateOf(false) }
     var isChecked by remember { mutableStateOf(false) } // for the checkbox
 
@@ -93,10 +97,18 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
                     text = "Your Name"
                 )
             },
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(11.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = primeColor,
-                unfocusedBorderColor = primaryColor
+                unfocusedBorderColor = primaryColor,
+
+                // Label color
+                focusedLabelColor = primaryColor,
+                unfocusedLabelColor = primeColor,
+
+                // Leading Icon Color
+                focusedLeadingIconColor = primaryColor,
+                unfocusedLeadingIconColor = primeColor
             ),
             modifier = Modifier.fillMaxWidth()
         )
@@ -120,11 +132,19 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
             label = {
                 Text(text = "Email Address")
             },
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(11.dp),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = primeColor,
-                unfocusedBorderColor = primaryColor
+                unfocusedBorderColor = primaryColor,
+
+                // Label color
+                focusedLabelColor = primaryColor,
+                unfocusedLabelColor = primeColor,
+
+                // Leading Icon Color
+                focusedLeadingIconColor = primaryColor,
+                unfocusedLeadingIconColor = primeColor
             ),
             modifier = Modifier.fillMaxWidth()
         )
@@ -145,10 +165,14 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
                 Text(text = "********")
             },
             maxLines = 1,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(11.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = secondaryColor,
-                unfocusedBorderColor = primaryColor
+                focusedBorderColor = primeColor,
+                unfocusedBorderColor = primaryColor,
+
+                // Leading Icon Color
+                focusedLeadingIconColor = primaryColor,
+                unfocusedLeadingIconColor = primeColor
             ),
             visualTransformation = if (isVisible) {
                 VisualTransformation.None
@@ -180,6 +204,19 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
         OutlinedTextField(
             value = confirmPasswordInput,
             onValueChange = { confirmPasswordInput = it },
+
+            // 2. Set isError based on our check
+            isError = showError,
+            // 3. Add the supporting text to show the message below the field
+            supportingText = {
+                if (showError) {
+                    Text(
+                        text = "Passwords do not match",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+
             leadingIcon = {
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.lock), //this is because i am using a resource that is local
@@ -191,10 +228,16 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
                 Text(text = "********")
             },
             maxLines = 1,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(11.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = secondaryColor,
-                unfocusedBorderColor = primaryColor
+                focusedBorderColor = primeColor,
+                unfocusedBorderColor = primaryColor,
+                // Added error colors so the box turns red when they don't match
+                errorBorderColor = MaterialTheme.colorScheme.error,
+
+                // Leading Icon Color
+                focusedLeadingIconColor = primaryColor,
+                unfocusedLeadingIconColor = primeColor
             ),
             visualTransformation = if (isVisible) {
                 VisualTransformation.None
@@ -247,7 +290,7 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
             )
         ) {
             Text(text = "Register",
-                modifier = Modifier.padding(horizontal = 115.dp))
+                modifier = Modifier.padding(horizontal = 110.dp))
         }
         // minor button -> Already have an account? Login.
         Row(
@@ -258,7 +301,7 @@ fun SignUpScreen(navController: NavController, modifier: Modifier) {
             )
 
             TextButton(
-                onClick = {}
+                onClick = { navController.navigate(ROUTES.Login.name) }
             ) {
                 Text(text="Log in.",
                     style = TextStyle(

@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.chamapro.R
 import com.example.chamapro.ui.components.LottieAnimationWidget
 import com.example.chamapro.ui.components.pagePadding
@@ -53,9 +54,9 @@ import com.example.chamapro.ui.theme.primaryColor
 import com.example.chamapro.ui.theme.primeColor
 
 @Composable
-fun LoginScreen(navController: NavController, modifier: Modifier) {
-    var emailInput by rememberSaveable { mutableStateOf(TextFieldValue("")) }
-    var passwordInput by rememberSaveable { mutableStateOf(TextFieldValue()) }
+fun LoginScreen(navController: NavHostController, modifier: Modifier) {
+    var emailInput by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) } // ensure you always(stateSaver = TextFieldValue.Saver)
+    var passwordInput by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     var isVisible by remember { mutableStateOf(false) }
     Column(
         verticalArrangement = Arrangement.Center,
@@ -89,9 +90,6 @@ fun LoginScreen(navController: NavController, modifier: Modifier) {
             placeholder = {
                 Text(
                     text = "eg sm@example.com",
-                    style = TextStyle(
-                        color = primaryColor
-                    )
                 )
             },
             label = {
@@ -134,7 +132,7 @@ fun LoginScreen(navController: NavController, modifier: Modifier) {
                 Text(text="********")
             },
             maxLines = 1,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(11.dp),
             visualTransformation = if (isVisible) {
                 VisualTransformation.None
             } else {
@@ -157,6 +155,19 @@ fun LoginScreen(navController: NavController, modifier: Modifier) {
                     }
                 }
             },
+            colors = OutlinedTextFieldDefaults.colors(
+                // Border color
+                focusedBorderColor = primaryColor,
+                unfocusedBorderColor = primeColor,
+
+                // Label color
+                focusedLabelColor = primaryColor,
+                unfocusedLabelColor = primeColor,
+
+                // Leading Icon Color
+                focusedLeadingIconColor = primaryColor,
+                unfocusedLeadingIconColor = primeColor
+            ),
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier= Modifier.height(30.dp))
@@ -171,7 +182,7 @@ fun LoginScreen(navController: NavController, modifier: Modifier) {
             )
         ) {
             Text(text = "Log in",
-                modifier = Modifier.padding(horizontal = 120.dp))
+                modifier = Modifier.padding(horizontal = 116.dp))
         }
         Spacer(modifier= Modifier.height(5.dp))
 

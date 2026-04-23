@@ -41,6 +41,7 @@ import androidx.navigation.NavController
 import com.example.chamapro.R
 import com.example.chamapro.ui.components.LottieAnimationWidget
 import com.example.chamapro.ui.components.pagePadding
+import com.example.chamapro.ui.navigation.ROUTES
 import com.example.chamapro.ui.theme.primaryColor
 import com.example.chamapro.ui.theme.primeColor
 import com.example.chamapro.ui.theme.secondaryColor
@@ -96,11 +97,19 @@ fun ForgotPasswordScreen(navController: NavController, modifier: Modifier){
                     text = "Email Address"
                 )
             } ,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(11.dp),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = primeColor,
-                unfocusedBorderColor = primaryColor
+                unfocusedBorderColor = primaryColor,
+
+                // Label color
+                focusedLabelColor = primaryColor,
+                unfocusedLabelColor = primeColor,
+
+                // Leading Icon Color
+                focusedLeadingIconColor = primaryColor,
+                unfocusedLeadingIconColor = primeColor
             ),
             modifier = Modifier.fillMaxWidth()
         )
@@ -122,7 +131,7 @@ fun ForgotPasswordScreen(navController: NavController, modifier: Modifier){
 
         // minor buttons
         TextButton(
-            onClick = {}
+            onClick = { navController.navigate(ROUTES.Login.name) }
         ) {
             Text(
                 text="Back to login",

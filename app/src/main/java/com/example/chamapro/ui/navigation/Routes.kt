@@ -5,6 +5,6 @@ enum class ROUTES {
     SignUp,
     Login,
     ForgotPassword,
-    Home,
-    About,
+//    Home,
+//    About,
 }

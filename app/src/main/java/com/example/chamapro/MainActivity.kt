@@ -31,7 +31,6 @@ class MainActivity : ComponentActivity() {
 //                    LoginScreen()
 //                    ForgotPasswordScreen()
 //                    SignUpScreen()
-
                     AppNavigation(navController, modifier = Modifier.padding(innerPadding))
                 }
             }
